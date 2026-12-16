@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Celebriya" />
+  <meta name="theme-color" content="#0a0d1b" />
+  <meta name="description" content="Celebriya — turn moments into magic. Create thoughtful greetings, interactive surprises and moments worth keeping." />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Celebriya" />
+  <meta property="og:title" content="Celebriya — Turn Moments into Magic" />
+  <meta property="og:description" content="Create beautiful greetings, magical reveals and thoughtful surprises. All current experiences are free." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:image" content="icons/celebriya-512.png" />
+  <meta name="twitter:image" content="icons/celebriya-512.png" />
+  <title>Celebriya — Turn Moments into Magic</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/celebriya-192.png" />
+  <link rel="apple-touch-icon" href="icons/celebriya-192.png" />
+    <link rel="stylesheet" href="./styles.css" />
+
+
+
+</head>
+<body>
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+  <header class="topbar">
+    <div class="shell nav">
+      <a class="brand" href="./index.html" aria-label="Celebriya home"><span class="brand-mark"><svg class="wishverse-mark-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><ellipse cx="24" cy="24" rx="18" ry="10.5" transform="rotate(-34 24 24)" fill="none" stroke="currentColor" stroke-width="1.65" opacity=".78"/><path d="M24 5.5 28.2 18.3 41 22.5 28.2 26.7 24 39.5 19.8 26.7 7 22.5 19.8 18.3Z" fill="currentColor"/><circle cx="38.5" cy="10" r="2.2" fill="#F4D69B"/><circle cx="10" cy="35.5" r="1.45" fill="#82E4F1"/></svg></span><span class="brand-wordmark"><span id="siteBrandName">Celeb<em>riya</em></span><small>TURN MOMENTS INTO MAGIC</small></span></a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <button data-page="home" class="active"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10.8 9-7.3 9 7.3v9a1.2 1.2 0 0 1-1.2 1.2h-5.1v-6.3h-5.4V21H4.2A1.2 1.2 0 0 1 3 19.8z"/></svg><span>Home</span></button><button data-page="explore"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.1 16.1 5 5M10.8 7.4v6.8M7.4 10.8h6.8"/></svg><span>Explore</span></button><button data-page="vault"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 8.7 9.2-8.7 9.2L3.3 12z"/><path d="M12 7v10M7 12h10"/></svg><span>Theme Vault</span></button><button data-page="create"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span>Create</span></button><button data-page="dashboard"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="18" height="17" rx="3"/><path d="M7 8h10M7 12h6M7 16h8"/></svg><span>My Creations</span></button><button data-page="admin" hidden><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="11" cy="18" r="2" fill="currentColor" stroke="none"/></svg><span>Admin</span></button>
+      </nav>
+      <div class="nav-actions"><button class="btn" id="authNavBtn" type="button">Sign in</button><button class="btn soft" data-goto="explore">Explore</button><button class="btn install-btn" id="installBtn" type="button">Install</button><button class="btn primary" data-goto="create">＋ Create greeting</button><button class="btn menu-btn" id="menuBtn" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">☰</button></div>
+    </div>
+    <div class="shell mobile-menu" id="mobileMenu"><button data-page="home" class="active"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10.8 9-7.3 9 7.3v9a1.2 1.2 0 0 1-1.2 1.2h-5.1v-6.3h-5.4V21H4.2A1.2 1.2 0 0 1 3 19.8z"/></svg><span>Home</span></button><button data-page="explore"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.1 16.1 5 5M10.8 7.4v6.8M7.4 10.8h6.8"/></svg><span>Explore</span></button><button data-page="vault"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 8.7 9.2-8.7 9.2L3.3 12z"/><path d="M12 7v10M7 12h10"/></svg><span>Theme Vault</span></button><button data-page="create"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span>Create</span></button><button data-page="dashboard"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="18" height="17" rx="3"/><path d="M7 8h10M7 12h6M7 16h8"/></svg><span>My Creations</span></button><button data-page="admin" hidden><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="11" cy="18" r="2" fill="currentColor" stroke="none"/></svg><span>Admin panel</span></button><button id="mobileAuthBtn" type="button">Sign in / Create account</button><button id="installFromMenu" type="button">＋ Install Celebriya</button></div>
+  </header>
+  <main class="shell">
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow" id="siteTagline"><i></i> Turn moments into magic</div>
+          <div class="free-preview-note" role="note">✦ All 24 reveal experiences are free during preview. No payments or subscriptions.</div>
+          <h1>Make every moment feel <span class="gradient-text">like magic.</span></h1>
+          <p>Turn your wishes into unforgettable experiences. Create beautiful greetings, add your personal touch, and surprise someone with a moment they’ll want to keep.</p>
+          <div class="hero-actions"><button class="btn primary" data-goto="create">Create your greeting <span>↗</span></button><button class="btn" data-goto="explore">Discover experiences</button></div>
+          <div class="micro-proof"><span>✧ Personal by design</span><span>◈ Magical reveals</span><span>♡ Made to share</span></div>
+        </div>
+        <div class="hero-art" aria-label="Floating 3D greeting card illustration"><div class="hero-aura" aria-hidden="true"></div><div class="hero-planet planet-one" aria-hidden="true"></div><div class="hero-planet planet-two" aria-hidden="true"></div><span class="hero-spark spark-one" aria-hidden="true">✦</span><span class="hero-spark spark-two" aria-hidden="true">✧</span><div class="orbit"></div><div class="wish-card"><div class="wish-card-inner"><div class="mini">A little something for you</div><div class="big">Make a<br><span class="gradient-text">wish.</span></div><div class="sub">Some moments deserve more than a message. They deserve a little magic.</div><div class="seal">✦</div></div></div><div class="float-chip one">✉️ <b>A message from the heart</b>Made just for you</div><div class="float-chip two">✨ <b>Surprise unlocked</b>A moment to remember</div></div>
+      </div>
+      <div class="section">
+        <div class="section-head"><div><div class="eyebrow">Find your moment</div><h2>What are we celebrating?</h2><p>Start with a feeling. We’ll help you make it special.</p></div><button class="text-link" data-goto="explore">View all occasions →</button></div>
+        <div class="category-row" id="homeCategories"></div>
+        <div class="template-grid" id="featuredGrid"></div>
+      </div>
+      <div class="feature-strip">
+        <div class="feature"><div class="ico">🎨</div><h3>Your creative studio</h3><p>Personalize words, colors, photos and the whole mood.</p></div>
+        <div class="feature"><div class="ico">🎁</div><h3>Magical reveals</h3><p>Make every greeting feel like opening a thoughtful gift.</p></div>
+        <div class="feature"><div class="ico">✍️</div><h3>Writing inspiration</h3><p>Find the right words with quick message ideas.</p></div>
+        <div class="feature"><div class="ico">🔗</div><h3>Easy to share</h3><p>Share a text greeting with a link that opens on another device.</p></div>
+      </div>
+      <section class="home-showcase" aria-labelledby="showcaseTitle">
+        <div class="home-showcase-head"><div><div class="eyebrow">A WORLD OF LITTLE WONDERS</div><h2 id="showcaseTitle">More than a greeting.<br/><span class="gradient-text">A moment to remember.</span></h2></div><p>Choose a special way to surprise someone, then make the colours, words and reveal feel completely yours.</p></div>
+        <div class="showcase-grid">
+          <article class="showcase-card" style="--show-glow:#f2a5ca"><div class="showcase-art" aria-hidden="true">🎂✨</div><h3>Celebrate in a new way</h3><p>Light candles, make a wish and open a birthday moment.</p><button class="btn small soft" data-showcase="birthday">Create a birthday</button></article>
+          <article class="showcase-card" style="--show-glow:#7ccfe8"><div class="showcase-art" aria-hidden="true">🌌🪐</div><h3>Explore 24 reveal worlds</h3><p>Cosmic scenes, playful mini-games, storybooks and more.</p><button class="btn small soft" data-showcase="experiences">Explore experiences</button></article>
+          <article class="showcase-card" style="--show-glow:#e7c27e"><div class="showcase-art" aria-hidden="true">🎨✦</div><h3>Find your signature style</h3><p>Unlock theme collections, palettes and typography moods.</p><button class="btn small soft" data-showcase="vault">Visit Theme Vault</button></article>
+          <article class="showcase-card" style="--show-glow:#8ddab9"><div class="showcase-art" aria-hidden="true">📷💫</div><h3>Keep the moments close</h3><p>Collect little memories and plan the next surprise.</p><button class="btn small soft" data-showcase="memories">Open your space</button></article>
+        </div>
+        <div class="how-it-works" aria-label="How Celebriya works">
+          <div class="how-step"><b>01</b><div><strong>Create</strong><small>Choose an occasion and write your wish.</small></div></div>
+          <div class="how-step"><b>02</b><div><strong>Personalize</strong><small>Choose a theme, photo and reveal experience.</small></div></div>
+          <div class="how-step"><b>03</b><div><strong>Surprise</strong><small>Share a portable greeting link with someone.</small></div></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="page" id="page-explore">
+      <div class="page-heading"><div class="eyebrow">Explore the universe</div><h1>Find a greeting for <span class="gradient-text">every feeling.</span></h1><p>Browse ideas and choose a starting point for your next surprise.</p></div>
+      <div class="toolbar"><input class="search" id="exploreSearch" placeholder="Search occasions or greeting styles…"/><div class="category-row" id="exploreFilters" style="margin:0"></div></div>
+      <div class="template-grid" id="exploreGrid"></div>
+    </section>
+
+
+    <section class="page" id="page-vault">
+      <div class="page-heading"><div class="eyebrow">Celebriya Theme Vault</div><h1>Unlock a little <span class="gradient-text">extra magic.</span></h1><p>Explore special looks, redeem a theme code, and apply a new atmosphere to your Celebriya experience.</p></div>
+      <div class="vault-hero panel"><div><span class="tag">SPECIAL COLLECTION</span><h2>Made for unforgettable moments</h2><p>Browse the curated theme collection. Redeem a code to unlock a special theme, or preview one of the open collections.</p></div><div class="vault-orb" aria-hidden="true">✦</div></div>
+      <div class="vault-redeem panel"><div><span class="tag">THEME REDEMPTION</span><h2>Have a theme code?</h2><p>Enter your code to unlock its theme. Signed-in cloud accounts can redeem codes across devices.</p></div><div class="vault-redeem-controls"><input id="themeRedeemCode" maxlength="40" autocomplete="off" autocapitalize="characters" placeholder="ENTER YOUR THEME CODE" aria-label="Theme redemption code"/><button class="btn primary" id="redeemThemeCode" type="button">Redeem code ✦</button></div><div id="themeRedeemStatus" class="theme-code-status" aria-live="polite">Theme codes are case-insensitive.</div><div class="hint" id="previewCodesHint" style="margin-top:8px">Preview-only sample codes (local browser only): WISH-STARLIGHT · WISH-GOLDEN · WISH-SAKURA · WISH-NEBULA · WISH-SOLAR · WISH-ARCTIC · WISH-COBALT · WISH-CANDY · WISH-ROSEGOLD · WISH-NOIR · WISH-TROPICAL · WISH-GLACIER · WISH-MONO</div></div>
+      <div class="section-head vault-head"><div><span class="eyebrow">CURATED COLLECTION</span><h2>Choose your atmosphere</h2><p>Preview a theme or redeem a special collection code.</p></div><span class="tag" id="vaultCloudStatus">LOCAL COLLECTION</span></div>
+      <div class="vault-grid" id="themeVaultGrid"></div>
+      <div class="notice vault-note"><b>Privacy note:</b> Celebriya stores only the account and greeting details you choose to save when cloud mode is connected. Theme redemption records are tied to your signed-in account. No advertising or behavioural tracking is added.</div>
+    </section>
+
+
+    <section class="page" id="page-create">
+      <div class="page-heading"><div class="eyebrow">Greeting creation studio</div><h1>Make it <span class="gradient-text">personal.</span></h1><p>Choose an occasion, add your words, and shape a little moment of magic.</p></div>
+      <div class="studio-grid">
+        <div class="panel">
+          <h2>✦ Build your greeting</h2>
+          <form id="greetingForm">
+            <div class="form-grid">
+              <div class="field"><label for="occasion">Occasion</label><select id="occasion"><option>Birthday</option><option>Anniversary</option><option>Friendship</option><option>Thank You</option><option>Congratulations</option><option>Wedding</option><option>Festival</option><option>Good Morning</option><option>Good Night</option><option>Get Well Soon</option><option>Farewell</option><option>New Year</option><option>New Job</option><option>New Home</option><option>Baby Shower</option><option>Teacher Appreciation</option><option>Exam Success</option><option>Just Because</option></select></div>
+              <div class="field"><label for="experience">Reveal experience</label><select id="experience"><option value="gift">🎁 Gift opening</option><option value="birthday">🎂 Birthday cake & candle wish</option><option value="envelope">✉️ Secret envelope</option><option value="cinematic">✨ Cinematic reveal</option><option value="starlight">🌌 Starlight reveal</option><option value="confetti">🎊 Confetti celebration</option><option value="fireworks">🎆 Fireworks finale</option><option value="hearts">💖 Floating hearts</option><optgroup label="Cosmic & Celestial — Free"><option value="solar-eclipse">🌑 Solar eclipse alignment</option><option value="wish-catcher">🌠 Shooting star wish catcher</option><option value="aurora-paint">🌌 Aurora finger paint</option><option value="planet-dive">🪐 3D planet zoom dive</option></optgroup><optgroup label="Mechanical, Retro & Cozy — Free"><option value="cassette-deck">📼 Retro cassette mixtape</option><option value="heart-lock">🔐 Heart-shaped combination lock</option><option value="pop-up-book">📖 3D pop-up storybook</option><option value="quill-letter">🪶 Enchanted quill letter</option></optgroup><optgroup label="Playful Mini-Games — Free"><option value="balloon-bouquet">🎈 Balloon bouquet pop</option><option value="domino-run">🎯 Domino chain reaction</option><option value="cupid-shot">🏹 Cupid's magic bow</option><option value="prism-rainbow">💎 Prism rainbow refraction</option></optgroup><optgroup label="Emotional & Two-Person Finale — Free"><option value="red-string">🧵 Red string of fate</option><option value="message-bottle">🍾 Message in a bottle</option><option value="sparkler-draw">✨ Sparkler light drawing</option><option value="lantern-bridge">🏮 Lantern bridge walk</option></optgroup></select></div>
+              <div class="field"><label for="recipient">To</label><input id="recipient" maxlength="40" placeholder="Recipient's name" /></div>
+              <div class="field"><label for="sender">From</label><input id="sender" maxlength="40" placeholder="Your name" /></div>
+              <div class="field full"><label for="headline">Greeting title</label><input id="headline" maxlength="70" value="A little something for you" placeholder="Add a special title" /></div>
+              <div class="field full"><label for="message">Your message</label><textarea id="message" maxlength="700" placeholder="Write something meaningful…">Wishing you a beautiful day filled with happiness, wonderful surprises and moments worth remembering. You deserve all the good things life has to offer!</textarea><div class="hint"><span id="charCount">152</span>/700 characters</div></div>
+              <div class="field"><label for="designTheme">Card atmosphere</label><select id="designTheme"><option value="violet">Midnight violet</option><option value="rose">Rose dreams</option><option value="gold">Golden glow</option><option value="ocean">Ocean lights</option></select></div>
+              <div class="field"><label for="occasionDate">Special date (optional)</label><input type="date" id="occasionDate" /></div>
+              <div class="field full"><label for="photoUpload">Add a photo (optional)</label><input type="file" id="photoUpload" accept="image/*"/><div class="hint">Cloud mode can sync this photo and include it in a private, time-limited surprise link. Without cloud mode, portable links share text only.</div></div>
+              <div class="field full"><div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn soft" id="inspireBtn">✦ Give me a message idea</button><button type="button" class="btn" id="clearFormBtn">Clear form</button></div></div>
+            </div>
+            <div class="notice">You can preview and save your greeting here. The built-in writing ideas are offline examples; connecting a real AI assistant requires an API and secure backend.</div>
+            <button class="btn primary" id="saveGreetingBtn" type="submit" style="width:100%">Save my greeting ✨</button>
+          </form>
+        </div>
+        <div class="preview-wrap">
+          <div class="preview-label"><span>LIVE PREVIEW</span><span>Updates as you create ↘</span></div>
+          <div class="preview-card" id="livePreview"><div class="preview-content"><img class="preview-photo" id="previewPhoto" alt="Greeting photo preview"/><div class="preview-symbol" id="previewSymbol">🎁</div><div class="preview-to" id="previewTo">A MESSAGE FOR YOU</div><div class="preview-title" id="previewTitle">A little something for you</div><div class="preview-message" id="previewMessage">Wishing you a beautiful day filled with happiness, wonderful surprises and moments worth remembering. You deserve all the good things life has to offer!</div><div class="preview-from" id="previewFrom">With warm wishes · From you</div></div></div>
+          <div class="preview-actions"><button class="btn" type="button" id="previewRevealBtn">Preview reveal</button><button class="btn soft" type="button" id="sharePreviewBtn">Share preview</button></div>
+          <div class="share-readiness" aria-live="polite"><div class="share-readiness-copy"><span class="share-ready-dot"></span><div><strong>Cross-device sharing</strong><small id="shareCompatibilityStatus">Check your link before sending it to another phone or computer.</small></div></div><button class="btn small" type="button" id="checkShareLinkBtn">Check link</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-dashboard">
+      <div class="page-heading"><div class="eyebrow">Your personal space</div><h1>Your <span class="gradient-text">creations.</span></h1><p id="dashboardDescription">Your greetings saved in this browser, in one place. Shared text links can also be opened on another device.</p></div>
+      <div class="dashboard-stats"><div class="stat"><strong id="statTotal">0</strong><span>Saved greetings</span></div><div class="stat"><strong id="statRecent">0</strong><span>Created in the last 7 days</span></div><div class="stat"><strong id="statFavorites">0</strong><span>Favorites</span></div></div>
+      <div class="toolbar"><input class="search" id="dashboardSearch" placeholder="Find a saved greeting…"/><div class="hub-filter"><label for="savedFilter" class="hint">Show</label><select id="savedFilter" aria-label="Filter saved greetings"><option value="all">All greetings</option><option value="favorites">Favorites only</option></select></div><button class="btn primary" data-goto="create">＋ New greeting</button></div>
+      <div class="saved-grid" id="savedGrid"></div>
+      <div class="hub-heading"><div><span class="eyebrow">YOUR PERSONAL UNIVERSE</span><h2>More ways to keep the magic.</h2><p>Collect memories, plan future wishes and personalize your space.</p></div></div>
+      <div class="hub-grid" id="dashboardHub">
+        <section class="panel hub-panel" aria-labelledby="memoryTitle">
+          <div class="hub-panel-head"><div><h3 id="memoryTitle">✧ Memory timeline</h3><p>Keep photos, dates and little stories together.</p></div><span class="hub-pill">This device</span></div>
+          <form id="memoryForm" class="hub-form-grid">
+            <div class="field"><label for="memoryTitleInput">Memory title</label><input id="memoryTitleInput" maxlength="52" placeholder="A day worth remembering" required/></div>
+            <div class="field"><label for="memoryDateInput">Memory date</label><input id="memoryDateInput" type="date"/></div>
+            <div class="field full"><label for="memoryCaptionInput">A little story</label><textarea id="memoryCaptionInput" maxlength="260" placeholder="What made this moment special?"></textarea></div>
+            <div class="field full"><label for="memoryPhotoInput">Photo (optional)</label><input id="memoryPhotoInput" type="file" accept="image/png,image/jpeg,image/webp"/><small class="hint">Images are compressed and kept in this browser. Up to 10 memories.</small></div>
+            <div class="field full hub-actions"><button class="btn primary" type="submit">Save memory ✦</button><button class="btn" id="clearMemoryForm" type="button">Clear</button></div>
+          </form>
+          <div id="memoryTimeline" class="memory-grid"><div class="hub-empty" style="grid-column:1/-1">Your timeline is waiting for its first memory.</div></div>
+        </section>
+        <section class="panel hub-panel" aria-labelledby="scheduleTitle">
+          <div class="hub-panel-head"><div><h3 id="scheduleTitle">◷ Schedule a greeting</h3><p>Plan a reminder and add it to your calendar.</p></div><span class="hub-pill">Calendar-ready</span></div>
+          <form id="scheduleForm" class="hub-form-grid">
+            <div class="field full"><label for="scheduleGreetingSelect">Choose a saved greeting</label><select id="scheduleGreetingSelect" required><option value="">Save a greeting first</option></select></div>
+            <div class="field full"><label for="scheduleDateTime">Date and time</label><input id="scheduleDateTime" type="datetime-local" required/></div>
+            <div class="field full"><label for="scheduleNote">Reminder note (optional)</label><input id="scheduleNote" maxlength="90" placeholder="Remember their special day"/></div>
+            <div class="field full hub-actions"><button class="btn primary" type="submit">Schedule reminder</button><button class="btn" id="enableNotifications" type="button">Enable notifications</button></div>
+          </form>
+          <p class="hub-note">This creates a reminder on this device and a calendar file you can add to your calendar. It does not send the greeting automatically. Online delivery needs a connected scheduling service.</p>
+          <div id="scheduleList" class="schedule-list"><div class="hub-empty">No reminders scheduled yet.</div></div>
+        </section>
+        <section class="panel hub-panel" aria-labelledby="profileTitle">
+          <div class="hub-panel-head"><div><h3 id="profileTitle">◈ Profile & preferences</h3><p>Set how Celebriya feels when you use it.</p></div><span class="hub-pill">Personal settings</span></div>
+          <div class="profile-summary"><div class="profile-avatar" id="profileAvatar">W</div><div><strong id="profileSummaryName">Celebriya member</strong><small id="profileSummaryEmail">Your personal creative space</small></div></div>
+          <form id="profileForm" class="hub-form-grid">
+            <div class="field full"><label for="profileDisplayName">Display name</label><input id="profileDisplayName" maxlength="48" placeholder="Your name"/></div>
+            <div class="field"><label for="profileLanguage">Preferred language</label><select id="profileLanguage"><option value="en">English</option><option value="te">తెలుగు (Telugu)</option><option value="hi">हिन्दी (Hindi)</option></select></div>
+            <div class="field"><label for="profileReminderMode">Reminder preference</label><select id="profileReminderMode"><option value="browser">Browser notifications</option><option value="calendar">Calendar only</option></select></div>
+            <div class="field full"><label class="switch-row" for="profileReduceMotion"><span>Reduce animations</span><input type="checkbox" id="profileReduceMotion" class="switch"/></label></div>
+            <div class="field full hub-actions"><button class="btn primary" type="submit">Save preferences</button><button class="btn" id="profileSignOut" type="button">Sign out</button></div>
+          </form>
+          <p class="hub-note" id="profileLanguageNote">Language is saved as a preference. The current interface is in English; translated interface content can be added when language packs are connected.</p>
+        </section>
+        <section class="panel hub-panel" id="adminAccessRequestCard" hidden aria-labelledby="adminAccessRequestTitle">
+          <div class="hub-panel-head"><div><h3 id="adminAccessRequestTitle">◈ Administrator access</h3><p>Requests are reviewed individually by the website owner. Access is never automatic.</p></div><span class="hub-pill">Owner approval</span></div>
+          <div class="field full"><label for="adminAccessReason">Why do you need administrator access?</label><textarea id="adminAccessReason" maxlength="500" minlength="10" placeholder="Explain your role and why administrator permissions are needed…"></textarea></div>
+          <div class="hub-actions"><button class="btn primary" id="requestAdminAccessBtn" type="button">Request access</button><button class="btn" id="refreshAdminAccessBtn" type="button">Refresh access</button></div>
+          <p class="hub-note" id="adminAccessRequestStatus" role="status" aria-live="polite">Only the owner can approve this request.</p>
+        </section>
+        <section class="panel hub-panel" aria-labelledby="receivedTitle">
+          <div class="hub-panel-head"><div><h3 id="receivedTitle">♡ Received surprises</h3><p>Recent portable greetings opened on this device.</p></div><span class="hub-pill">Local history</span></div>
+          <div id="receivedGreetingsList" class="received-list"><div class="hub-empty">When you open a shared Celebriya link on this device, it will appear here.</div></div>
+          <p class="hub-note">This history stays on this device. It does not reveal who opened a link to the sender.</p>
+        </section>
+      </div>
+      <section class="panel shared-links-panel" aria-labelledby="sharedLinksTitle">
+        <div class="section-head"><div><span class="tag">SHARING CONTROL</span><h2 id="sharedLinksTitle">Your surprise links</h2><p>Review cloud links, copy them again, or revoke access.</p></div><span class="tag" id="sharedLinksStatus">LOCAL MODE</span></div>
+        <div id="sharedLinksList" class="shared-links-list"><p class="hint">Connect Celebriya Cloud to manage tokenized surprise links across devices.</p></div>
+      </section>
+    </section>
+
+    <section class="page" id="page-admin">
+      <div class="admin-layout">
+        <aside class="admin-sidebar" aria-label="Administrator navigation">
+          <div class="admin-sidebar-brand">
+            <div class="admin-sidebar-mark"><svg class="wishverse-mark-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><ellipse cx="24" cy="24" rx="18" ry="10.5" transform="rotate(-34 24 24)" fill="none" stroke="currentColor" stroke-width="1.65" opacity=".78"/><path d="M24 5.5 28.2 18.3 41 22.5 28.2 26.7 24 39.5 19.8 26.7 7 22.5 19.8 18.3Z" fill="currentColor"/><circle cx="38.5" cy="10" r="2.2" fill="#F4D69B"/><circle cx="10" cy="35.5" r="1.45" fill="#82E4F1"/></svg></div>
+            <div><strong>CELEBRIYA</strong><span>CONTROL CENTER</span></div>
+          </div>
+          <div class="admin-profile">
+            <div class="admin-avatar">W</div>
+            <div><b>Celebriya Admin</b><span id="adminWorkspaceRole">Administrator</span></div>
+            <span class="admin-online-dot" title="Active"></span>
+          </div>
+          <div class="admin-nav-label">WORKSPACE</div>
+          <nav class="admin-side-nav" aria-label="Admin sections">
+            <button class="active" type="button" data-admin-target="admin-overview"><span>◈</span> Overview</button>
+            <button type="button" data-admin-target="admin-brand-card"><span>✧</span> Brand identity</button>
+            <button type="button" data-admin-target="admin-theme-card"><span>◉</span> Appearance</button>
+            <button type="button" data-admin-target="admin-typography-card"><span>Aa</span> Typography</button>
+            <button type="button" data-admin-target="admin-motion-card"><span>〰</span> Motion & effects</button>
+            <button type="button" data-admin-target="admin-code-card"><span>{ }</span> Theme Code Studio</button>
+          </nav>
+          <div class="admin-sidebar-bottom">
+            <div class="admin-preview-state"><i></i><div><b>Preview environment</b><span>Settings saved on this device</span></div></div>
+            <button class="admin-back-btn" type="button" data-page="home">↖ Back to website</button>
+          </div>
+        </aside>
+
+        <div class="admin-main">
+          <div class="admin-topbar">
+            <div><span class="admin-breadcrumb">CELEBRIYA <span>/</span> ADMINISTRATION</span><h2>Control center</h2></div>
+            <div class="admin-top-actions"><span class="admin-live-pill"><i></i> Workspace active</span><button class="btn small" type="button" data-page="home">View website ↗</button></div>
+          </div>
+
+          <div class="admin-welcome" id="admin-overview">
+            <div class="admin-welcome-copy"><span class="admin-kicker">YOUR CREATIVE UNIVERSE</span><h1>Good things happen<br/>when you <em>make them magic.</em></h1><p>Shape the look, feel and personality of your Celebriya website from one beautifully organized space.</p></div>
+            <div class="admin-welcome-art" aria-hidden="true"><div class="admin-art-ring ring-a"></div><div class="admin-art-ring ring-b"></div><div class="admin-art-gift"><span>✦</span></div><div class="admin-art-spark spark-a">✧</div><div class="admin-art-spark spark-b">✦</div><div class="admin-art-chip">DESIGN YOUR WORLD</div></div>
+          </div>
+
+          <div class="admin-stats-grid">
+            <article class="admin-stat-card"><span class="admin-stat-icon violet">◈</span><div><small>THEME COLLECTION</small><strong>13+ <i>presets</i></strong><span>One-click visual styles</span></div></article>
+            <article class="admin-stat-card"><span class="admin-stat-icon cyan">Aa</span><div><small>TYPOGRAPHY</small><strong>5 <i>pairings</i></strong><span>Distinct font directions</span></div></article>
+            <article class="admin-stat-card"><span class="admin-stat-icon pink">✧</span><div><small>EXPERIENCE</small><strong>Motion <i>control</i></strong><span>Particles and animation</span></div></article>
+            <article class="admin-stat-card"><span class="admin-stat-icon gold">▣</span><div><small>DEVICE SUPPORT</small><strong>All <i>screens</i></strong><span>Mobile, tablet and desktop</span></div></article>
+          </div>
+
+          <div class="notice admin-security-notice" id="adminSecurityNotice"><b>Security notice:</b> Administrator pages are available only to cloud-approved accounts. Database policies enforce each privileged action.</div>
+          <section class="panel admin-access-management-card" id="adminAccessManagementCard" hidden aria-labelledby="adminAccessManagementTitle">
+            <div class="hub-panel-head"><div><h3 id="adminAccessManagementTitle">Owner control · Admin approvals</h3><p>Only the owner account can approve or reject administrator access requests.</p></div><span class="hub-pill" id="adminAccessRoleBadge">Access approvals</span></div>
+            <div id="adminAccessRequestsList" class="admin-access-requests" aria-live="polite"><p class="trust-note">No pending administrator requests.</p></div>
+          </section>
+
+          <div class="admin-controls-heading"><div><span class="admin-kicker">PERSONALIZE YOUR PLATFORM</span><h2>Website settings</h2><p>Every detail, from your brand to the smallest animation.</p></div><span class="admin-save-badge" id="adminSaveBadge"><i></i> Changes save locally</span></div>
+          <div class="admin-settings-surface">
+            <div class="admin-settings-intro"><div><h3>Visual identity & experience</h3><p>Choose a direction, customize the details, and make Celebriya feel like your own.</p></div><span class="admin-sparkle">✧</span></div>
+            <div class="admin-grid">
+              <div class="setting-card" id="admin-brand-card"><div class="setting-card-top"><span class="setting-icon">✦</span><span class="setting-index">01 / BRAND</span></div><h3>Brand identity</h3><p>Set the name and short tagline visitors see across your website.</p><div class="field"><label for="adminSiteName">Website name</label><input id="adminSiteName" value="Celebriya" maxlength="32"/></div><div class="field"><label for="adminTagline">Hero tagline</label><input id="adminTagline" value="Turn moments into magic" maxlength="64"/></div><button class="btn small soft" id="applyBranding" type="button">Apply brand details <span>↗</span></button></div>
+              <div class="setting-card" id="admin-typography-card"><div class="setting-card-top"><span class="setting-icon">Aa</span><span class="setting-index">02 / TYPE</span></div><h3>Typography studio</h3><p>Give every heading and detail a distinctive voice with a coordinated font pairing.</p><select id="adminFontStyle"><option value="atelier">Signature · DM Sans + Bricolage Grotesque</option><option value="editorial">Editorial · DM Sans + Playfair Display</option><option value="soft">Soft Elegance · DM Sans + Cormorant</option><option value="geometric">Futurist · Space Grotesk</option><option value="bold">Bold Creative · Outfit + Bricolage</option></select><div class="type-preview"><span>THE MOMENTS</span><strong>Made magical.</strong><small>YOUR WORDS, YOUR STYLE</small></div><button class="btn small soft" id="applyFontStyle" type="button">Apply typography <span>↗</span></button></div>
+              <div class="setting-card" id="admin-theme-card"><div class="setting-card-top"><span class="setting-icon">◉</span><span class="setting-index">03 / COLOR</span></div><h3>Site atmosphere</h3><p>Restyle the entire website with a coordinated color palette and surface treatment.</p><select id="adminTheme"><option value="violet">Midnight violet</option><option value="rose">Rose dreams</option><option value="gold">Golden glow</option><option value="ocean">Ocean lights</option><option value="emerald">Emerald luxe</option><option value="cyber">Cyber neon</option><option value="custom">Custom theme code</option></select><div class="theme-swatches"><i></i><i></i><i></i><i></i><i></i><span>Explore your atmosphere</span></div></div>
+              <div class="setting-card" id="admin-particles-card"><div class="setting-card-top"><span class="setting-icon">✧</span><span class="setting-index">04 / BACKGROUND</span></div><h3>Background particles</h3><p>Show or hide the subtle starfield that adds depth to the page.</p><div class="switch-row"><span>Show starfield</span><input type="checkbox" class="switch" id="particlesToggle" checked/></div><div class="setting-footnote">Floating lights · Ambient atmosphere</div></div>
+              <div class="setting-card" id="admin-motion-card"><div class="setting-card-top"><span class="setting-icon">〰</span><span class="setting-index">05 / MOTION</span></div><h3>Motion effects</h3><p>Choose a calmer experience for accessibility or lower-powered devices.</p><div class="switch-row"><span>Reduced motion</span><input type="checkbox" class="switch" id="motionToggle"/></div><div class="setting-footnote">Respects visitors' reduced-motion preference</div></div>
+              <div class="setting-card" id="admin-headline-card"><div class="setting-card-top"><span class="setting-icon">✎</span><span class="setting-index">06 / HOMEPAGE</span></div><h3>Welcome headline</h3><p>Change the main statement visitors see when they arrive.</p><input id="adminHeadline" value="Make every moment feel like magic." maxlength="90"/><button class="btn small soft" id="applyHeadline" type="button" style="margin-top:12px">Apply headline <span>↗</span></button></div>
+              <div class="setting-card" id="admin-reset-card"><div class="setting-card-top"><span class="setting-icon">↺</span><span class="setting-index">07 / RESTORE</span></div><h3>Reset appearance</h3><p>Return your local preview settings to the original Celebriya look.</p><button class="btn small" id="resetSettings" type="button">Reset settings</button></div>
+              <div class="setting-card" id="admin-info-card"><div class="setting-card-top"><span class="setting-icon">ⓘ</span><span class="setting-index">08 / PROJECT</span></div><h3>Project information</h3><p>Celebriya is a cloud-ready starter. Connect Supabase to activate real accounts, synced greetings, cloud themes and shared administration.</p><span class="tag">CLOUD-READY · V4.7</span></div>
+              <div class="setting-card theme-code-card" id="admin-code-card">
+                <div class="theme-code-heading"><div><span class="tag">ADVANCED CUSTOMIZATION</span><h3>✦ Theme Code Studio</h3><p>Paste a supported theme configuration to restyle the complete website. Save a theme and reuse it whenever you want.</p></div><span class="theme-code-orb">✧</span></div>
+                <div class="theme-code-toolbar"><label for="themePreset">Start with a preset</label><select id="themePreset"><option value="aurora">Aurora dream</option><option value="obsidian">Obsidian gold</option><option value="sakura">Sakura glow</option><option value="emerald">Emerald luxe</option><option value="cyber">Cyber neon</option><option value="ocean">Deep ocean</option></select><button class="btn small" id="loadThemePreset" type="button">Load preset code</button></div>
+                <div class="field theme-code-field"><label for="themeCodeInput">Paste or edit theme code (JSON)</label><textarea id="themeCodeInput" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste a Celebriya theme JSON configuration here…"></textarea><span class="hint">Only supported theme settings are applied. Scripts, HTML and arbitrary CSS are not executed.</span></div>
+                <div class="theme-code-actions"><button class="btn primary" id="applyThemeCode" type="button">✦ Apply complete theme</button><button class="btn" id="exportThemeCode" type="button">↓ Export current theme</button><button class="btn" id="resetCustomTheme" type="button">Reset theme</button></div>
+                <div class="field" style="margin-top:18px"><label for="saveThemeName">Publish this as a special Theme Vault item</label><input id="saveThemeName" maxlength="48" placeholder="Example: Celestial Rose"/><button class="btn small soft" id="saveThemeToVault" type="button">Save as special theme in Theme Vault ✦</button><span class="hint">Cloud mode + administrator access required. After saving, you can generate reward codes for this theme below.</span></div>
+                <div class="theme-code-status" id="themeCodeStatus" aria-live="polite">Ready for a theme configuration.</div>
+              </div>
+
+              <div class="setting-card theme-code-card" id="admin-redeem-codes-card">
+                <div class="theme-code-heading"><div><span class="tag">SPECIAL ACCESS</span><h3>✦ Theme Reward Codes</h3><p>Create limited-use redemption codes for special themes. Cloud mode validates each code on the server; preview mode keeps codes in this browser only.</p></div><span class="theme-code-orb">◇</span></div>
+                <div class="form-grid" style="margin-top:18px">
+                  <div class="field"><label for="adminRedeemTheme">Reward theme</label><select id="adminRedeemTheme"><option value="starlight">Starlight Dream</option><option value="obsidian">Obsidian Gold</option><option value="sakura">Sakura Glow</option><option value="nebula">Nebula Prism</option><option value="crimson">Crimson Velvet</option><option value="pearl">Pearl Radiance</option><option value="cyber">Cyber Neon</option></select></div>
+                  <div class="field"><label for="adminCodeUses">Maximum redemptions</label><input id="adminCodeUses" type="number" min="1" max="500" value="1"/></div>
+                </div>
+                <div class="field"><label for="adminCodeExpiry">Expiry date (optional)</label><input id="adminCodeExpiry" type="date"/></div>
+                <div class="theme-code-actions"><button class="btn primary" id="generateThemeRedeemCode" type="button">Generate reward code ✦</button><button class="btn" id="copyGeneratedRedeemCode" type="button" disabled>Copy code</button></div>
+                <div class="field" style="margin-top:12px"><label for="generatedRedeemCode">Generated code · shown once</label><input id="generatedRedeemCode" readonly placeholder="Your new code appears here"/></div>
+                <div id="adminRedeemCodeStatus" class="theme-code-status" aria-live="polite">For public multi-device redemption, connect Supabase using the backend setup guide.</div>
+              </div>
+            </div>
+          </div>
+          <section class="panel" id="admin-feedback-panel" hidden style="margin:22px 0"><span class="tag">CUSTOMER VOICE</span><h2>Customer feedback & product ideas</h2><p class="trust-note">This owner-only inbox combines local preview notes and feedback sent through the protected Celebriya feedback function.</p><div id="adminTrustInbox"><p class="trust-note">No local feedback loaded yet.</p></div></section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="shell footer-inner"><div><b class="footer-brand-lockup"><span class="footer-brand-mark"><svg class="wishverse-mark-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><ellipse cx="24" cy="24" rx="18" ry="10.5" transform="rotate(-34 24 24)" fill="none" stroke="currentColor" stroke-width="1.65" opacity=".78"/><path d="M24 5.5 28.2 18.3 41 22.5 28.2 26.7 24 39.5 19.8 26.7 7 22.5 19.8 18.3Z" fill="currentColor"/><circle cx="38.5" cy="10" r="2.2" fill="#F4D69B"/><circle cx="10" cy="35.5" r="1.45" fill="#82E4F1"/></svg></span><span>Celeb<em>riya</em></span></b><br/>Create. Personalize. Surprise. Celebrate.<br/><small class="free-footer-note">All current features are free. No payments are collected.</small></div><div>Made for moments that matter · <button class="text-link" id="adminShortcut" hidden>Customize appearance</button></div></div><div class="trust-footer"><button type="button" data-trust-open="support">◉ Help Centre</button><button type="button" data-trust-open="feedback">✦ Feedback & ideas</button><button type="button" data-trust-open="review">☆ Leave a review</button><button type="button" data-trust-open="privacy">Privacy</button><button type="button" data-trust-open="cookies">Cookies & storage</button><button type="button" data-trust-open="security">Security policy</button><button type="button" data-trust-open="acceptable">Acceptable use</button><button type="button" data-trust-open="terms">Terms</button><button type="button" data-trust-open="community">Community rules</button><button type="button" data-trust-open="copyright">Copyright & content</button><button type="button" data-trust-open="deletion">Data rights & account deletion</button></div></footer>
+  
+<div class="trust-modal" id="trustModal" role="dialog" aria-modal="true" aria-labelledby="trustTitle"><div class="trust-box"><div class="trust-head"><h2 id="trustTitle">Celebriya Help Centre</h2><button class="trust-close" type="button" id="trustClose" aria-label="Close">✕</button></div><div id="trustBody"></div></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal auth-overlay" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-box auth-modal-box">
+      <button class="modal-close" id="authClose" aria-label="Close sign in">✕</button>
+      <section class="auth-visual" aria-hidden="true">
+        <div class="auth-visual-brand"><span class="auth-visual-mark"><svg class="wishverse-mark-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><ellipse cx="24" cy="24" rx="18" ry="10.5" transform="rotate(-34 24 24)" fill="none" stroke="currentColor" stroke-width="1.65" opacity=".78"/><path d="M24 5.5 28.2 18.3 41 22.5 28.2 26.7 24 39.5 19.8 26.7 7 22.5 19.8 18.3Z" fill="currentColor"/><circle cx="38.5" cy="10" r="2.2" fill="#F4D69B"/><circle cx="10" cy="35.5" r="1.45" fill="#82E4F1"/></svg></span><span>Celebriya</span></div>
+        <div class="auth-visual-copy"><span class="auth-visual-kicker">A LITTLE UNIVERSE OF BIG FEELINGS</span><h2>Make room<br/>for <em>magic.</em></h2><p>Thoughtful words. Beautiful moments. Little surprises that stay with someone.</p></div>
+        <div class="auth-visual-object"><div class="auth-visual-orbit orbit-one"></div><div class="auth-visual-orbit orbit-two"></div><div class="auth-visual-envelope"><span>✦</span><b>FOR YOU</b><small>A MOMENT MADE MAGICAL</small></div><i class="auth-star star-one">✧</i><i class="auth-star star-two">✦</i><i class="auth-star star-three">✧</i></div>
+        <div class="auth-visual-footer"><span>CREATE</span><i></i><span>PERSONALIZE</span><i></i><span>CELEBRATE</span></div>
+      </section>
+      <section class="auth-form-panel">
+        <div class="auth-form-top"><div class="auth-brand-mark"><svg class="wishverse-mark-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><ellipse cx="24" cy="24" rx="18" ry="10.5" transform="rotate(-34 24 24)" fill="none" stroke="currentColor" stroke-width="1.65" opacity=".78"/><path d="M24 5.5 28.2 18.3 41 22.5 28.2 26.7 24 39.5 19.8 26.7 7 22.5 19.8 18.3Z" fill="currentColor"/><circle cx="38.5" cy="10" r="2.2" fill="#F4D69B"/><circle cx="10" cy="35.5" r="1.45" fill="#82E4F1"/></svg></div><div class="tag">WELCOME TO CELEBRIYA</div></div>
+        <h2 id="authTitle">Your creative universe awaits.</h2>
+        <p class="auth-subtitle" id="authSubtitle">Sign in to create and manage your greetings.</p>
+        <div class="auth-tabs" role="tablist" aria-label="Account options">
+          <button type="button" data-auth-mode="signin" class="active">Sign in</button>
+          <button type="button" data-auth-mode="signup">Create account</button>
+        </div>
+        <form id="authForm" novalidate>
+          <div class="field" id="authNameField"><label for="authName">YOUR NAME</label><input id="authName" name="name" maxlength="48" autocomplete="name" placeholder="Enter your name"/></div>
+          <div class="field"><label for="authEmail">EMAIL ADDRESS</label><input id="authEmail" name="email" type="email" maxlength="120" autocomplete="email" placeholder="you@example.com" required/></div>
+          <div class="field"><label for="authPassword">PASSWORD</label><input id="authPassword" name="password" type="password" minlength="10" maxlength="128" autocomplete="current-password" placeholder="At least 10 characters" required/></div>
+          <button class="btn primary auth-submit" id="authSubmit" type="submit">Sign in</button>
+        </form>
+        <div class="auth-status" id="authStatus" aria-live="polite"></div>
+        <div class="auth-demo-note" id="authDemoNote">Demo account data stays in this browser only. This is not a real online account service.</div>
+        <div class="auth-form-footer"><span>✦</span> A thoughtful place for moments that matter.</div>
+      </section>
+    </div>
+  </div>
+  <div class="modal" id="revealModal" role="dialog" aria-modal="true" aria-label="Greeting reveal"><div class="modal-box reveal-modal-box"><button class="modal-close" id="closeModal" aria-label="Close">✕</button><div class="reveal-stage" id="revealStage"><div class="reveal-orbit" aria-hidden="true"></div><div class="reveal-intro"><div class="reveal-icon" id="revealIcon">🎁</div><div class="reveal-prompt"><span class="reveal-kicker">A CELEBRIYA SURPRISE</span><h2 id="revealPrompt">A little surprise is waiting…</h2><p class="reveal-instruction">Tap below to open your celebration.</p><button class="btn primary" id="openReveal" type="button">Open your surprise <span aria-hidden="true">✦</span></button></div></div><div class="revealed-message"><div class="reveal-confetti-layer" id="revealConfetti" aria-hidden="true"></div><div class="reveal-message-heading"><div class="tag">A moment made for you</div><h2 id="revealedTitle">A little something for you</h2><div id="revealedTo" class="tag"></div></div><section class="cake-ritual" id="cakeRitual" hidden aria-label="Interactive birthday cake"><div class="cake-ritual-heading"><span>THE BIRTHDAY WISH</span><p id="candleStatus">First, light the candles and make a wish.</p></div><div class="cake-stage" id="cakeStage"><div class="cake-halo"></div><div class="cake-spark cake-spark-a">✦</div><div class="cake-spark cake-spark-b">✧</div><div class="cake"><div class="cake-candles"><span class="cake-candle"><i class="flame"></i><i class="smoke"></i></span><span class="cake-candle"><i class="flame"></i><i class="smoke"></i></span><span class="cake-candle"><i class="flame"></i><i class="smoke"></i></span><span class="cake-candle"><i class="flame"></i><i class="smoke"></i></span><span class="cake-candle"><i class="flame"></i><i class="smoke"></i></span></div><div class="cake-top"></div><div class="cake-body"><span class="cake-drip"></span><span class="cake-decoration">✦　✧　✦</span></div><div class="cake-plate"></div></div></div><div class="cake-controls"><button class="btn primary" id="lightCandlesBtn" type="button">✧ Light the candles</button><button class="btn primary" id="blowCandlesBtn" type="button" disabled>Make a wish & blow them out</button><button class="btn small" id="replayCandlesBtn" type="button" hidden>Celebrate again ↻</button></div><p class="cake-footnote">Use the buttons to light and blow out the candles. No microphone permission is needed.</p></section><section id="immersiveExperience" class="immersive-experience" hidden aria-live="polite"></section><img id="revealPhoto" class="revealed-photo" alt="Photo included with this greeting" hidden/><p id="revealedText"></p><div id="revealedFrom" class="revealed-from"></div><section class="recipient-feedback" aria-label="Recipient feedback"><h3>How did this surprise make you feel?</h3><p>Choose a reaction and leave a little note. It is saved on this device.</p><div class="reaction-picks" id="reactionPicks"><button type="button" data-reaction="Loved it">💖 Loved it</button><button type="button" data-reaction="Made me smile">😊 Made me smile</button><button type="button" data-reaction="Beautiful">✨ Beautiful</button><button type="button" data-reaction="Surprised me">🎉 Surprised me</button></div><textarea id="recipientReply" maxlength="220" placeholder="Write a thank-you note or reply (optional)…"></textarea><button class="btn small soft" id="saveRecipientFeedback" type="button">Save my reaction</button><span class="feedback-status" id="recipientFeedbackStatus" aria-live="polite"></span></section><div class="revealed-actions"><button class="btn small" type="button" id="copyRevealedMessage">Copy message</button><button class="btn small soft" type="button" id="shareAgainBtn">Send this surprise</button></div></div></div></div></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+CELEBRIYA v4.7 — FREE WEBSITE / DEPLOYMENT GUIDE
+================================================
+
+LOCAL PREVIEW ON WINDOWS
+1. Extract the complete ZIP.
+2. Double-click CELEBRIYA_FREE_PREVIEW_v4_7.html for a one-file visual preview in Chrome/Edge.
+3. For the full local project, double-click LOCAL_PREVIEW_SERVER.bat and open http://127.0.0.1:8080.
+4. Browser-local preview data stays on that computer; it is not synced. Do not use a real/reused password.
+
+NETLIFY DEPLOYMENT
+- Have a parent/guardian manage hosting, domain registration and legal accounts where required.
+- Deploy the complete project root. Do not upload only `public/` because Netlify needs `netlify/functions/` and the build scripts.
+- Build command: `node scripts/build.mjs`
+- Publish directory: `public`
+- Functions directory: `netlify/functions` (configured in netlify.toml).
+- Optional public environment variable after your domain is chosen: `CELEBRIYA_SITE_URL=https://your-domain.com`.
+- Do not set a placeholder domain. The build uses this value to generate canonical/Open Graph URLs, sitemap.xml and the Sitemap line in robots.txt.
+
+SUPABASE BACKEND
+- New backend: apply `supabase/schema.sql` once in Supabase SQL Editor.
+- Existing v4.5 backend: apply `supabase/migrations/20261216_make_all_greeting_features_free.sql` before using the free v4.7 frontend.
+- Configure `SUPABASE_URL` and `SUPABASE_ANON_KEY` in Netlify's protected environment-variable settings for Functions.
+- Never publish a Supabase service_role/secret key in frontend code, public/, or a repository.
+- Bootstrap the verified owner only through the trusted SQL Editor and enable MFA for the owner account.
+
+GOOGLE SEARCH
+1. Connect the final domain and HTTPS first.
+2. Set CELEBRIYA_SITE_URL in Netlify and redeploy. Confirm `/sitemap.xml`, `/robots.txt` and the canonical link use that exact domain.
+3. Verify the domain in Google Search Console using the DNS TXT record Google provides.
+4. Submit `/sitemap.xml` and request indexing of the homepage.
+5. Indexing and ranking are not guaranteed and can take time.
+
+DEVICE ACCESS
+- Android: public HTTPS URL in Chrome/Edge, then Install/Add to Home screen if offered.
+- iPhone/iPad: public HTTPS URL in Safari, Share > Add to Home Screen if offered.
+- Windows: public HTTPS URL in Chrome/Edge, Install option if offered.
+- This is a responsive PWA-capable website, not a native app or .exe.
+
+PAYMENT
+Removed. There is no payment gateway, checkout, UPI/QR collection or subscription processing in this edition.
