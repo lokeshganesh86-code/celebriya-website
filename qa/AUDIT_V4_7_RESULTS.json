@@ -1,0 +1,20 @@
+{
+  "release": "Celebriya v4.7 Free Launch-Preparation Edition",
+  "preflight": {"passed": 39, "failed": 0},
+  "domain_configured_test": {"origin": "https://preview.example", "preflight_passed": 39, "preflight_failed": 0, "placeholder_removed_before_release": true},
+  "function_smoke_tests": {"passed": 3, "failed": 0, "production_credentials_used": false},
+  "local_http_resources": {"passed": 10, "failed": 0},
+  "html_ids": 187,
+  "duplicate_ids": [],
+  "navigation_targets": 6,
+  "reveal_experiences": 24,
+  "payment_ui_controls": 0,
+  "public_database_tables_with_rls": 11,
+  "service_worker_cache": "celebriya-free-v4.7",
+  "standalone_preview_bytes": 379429,
+  "domain_neutral_release": true,
+  "live_deployment_tested": false,
+  "live_supabase_tested": false,
+  "physical_device_tested": false,
+  "payment_processing_enabled": false
+}

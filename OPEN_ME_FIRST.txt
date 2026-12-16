@@ -1,0 +1,18 @@
+CELEBRIYA v4.7 — FREE PREVIEW
+============================
+
+QUICK PREVIEW ON WINDOWS
+1. Extract the ZIP to a normal folder.
+2. Double-click CELEBRIYA_FREE_PREVIEW_v4_7.html to open the standalone preview in Chrome or Edge.
+3. The preview uses this browser's local storage only. It is not an online account and does not synchronize to other devices.
+4. For the full multi-file website, double-click LOCAL_PREVIEW_SERVER.bat and open http://127.0.0.1:8080.
+
+ALL CURRENT TOOLS ARE FREE. THERE IS NO PAYMENT OR SUBSCRIPTION SECTION.
+
+IMPORTANT
+- No real domain is selected or configured.
+- No public deployment or live Supabase project is connected.
+- Do not enter a real/reused password in local preview mode.
+- Production admin security requires the real Supabase schema, owner setup and live tests.
+
+See README_V4_7.md, BACKEND_SETUP.md and DOMAIN_AND_GOOGLE_LAUNCH_V4_7.md for setup.
